@@ -8,9 +8,9 @@ inputs:
     default: main
 
   reject:
-    description: Dependencies to exclude
+    description: Dependencies to exclude from updates
     required: false
-    default: typescript
+    default: ""
 
   commit-message:
     description: Git commit message
