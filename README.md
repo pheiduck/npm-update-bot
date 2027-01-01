@@ -10,7 +10,7 @@ NPM dependencies using npm-check-updates.
 - uses: pheiduck/npm-update-bot@main
   with:
     branch: main
-    reject: typescript
+    reject: package to reject
 ```
 
 ## Inputs
