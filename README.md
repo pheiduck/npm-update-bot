@@ -18,7 +18,7 @@ NPM dependencies using npm-check-updates.
 | Input | Default | Description |
 |---|---|---|
 | branch | main | Target branch |
-| reject | typescript | Dependencies to exclude |
+| reject | package name | Dependencies to exclude |
 | commit-message | npm: package updates | Commit message |
 | node-version | lts/* | Node.js version |
 
