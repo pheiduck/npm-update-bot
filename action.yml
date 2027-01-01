@@ -37,7 +37,11 @@ runs:
         REJECT: ${{ inputs.reject }}
       run: |
         npm install --global npm-check-updates
-        ncu -u --reject "$REJECT"
+        if [ -n "$REJECT" ]; then
+          ncu -u --reject "$REJECT"
+        else
+          ncu -u
+        fi
         npm install
 
     - name: Commit and push
