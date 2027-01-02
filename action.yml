@@ -15,12 +15,16 @@ inputs:
   commit-message:
     description: Git commit message
     required: false
-    default: "npm: package updates"
+    default: "chore(deps): update npm dependencies"
 
   node-version:
     description: Node.js version
     required: false
     default: lts/*
+
+  ssh-private-key:
+    description: SSH private key used for commit signing
+    required: true
 
 runs:
   using: composite
@@ -36,6 +40,7 @@ runs:
       env:
         REJECT: ${{ inputs.reject }}
       run: |
+        set -euo pipefail
         npm install --global npm-check-updates
         if [ -n "$REJECT" ]; then
           ncu -u --reject "$REJECT"
@@ -49,14 +54,28 @@ runs:
       env:
         BRANCH: ${{ inputs.branch }}
         COMMIT_MESSAGE: ${{ inputs.commit-message }}
+        SSH_PRIVATE_KEY: ${{ inputs.ssh-private-key }}
       run: |
+        set -euo pipefail
+        KEY_FILE="$(mktemp)"
+        trap 'rm -f "$KEY_FILE" "$KEY_FILE.pub"; ssh-agent -k >/dev/null 2>&1 || true' EXIT
+        printf '%s\n' "$SSH_PRIVATE_KEY" > "$KEY_FILE"
+        chmod 600 "$KEY_FILE"
+        eval "$(ssh-agent -s)"
+        ssh-add "$KEY_FILE"
+        ssh-keygen -y -f "$KEY_FILE" > "$KEY_FILE.pub"
+
         git config user.name "NPM Update Bot"
         git config user.email "npmupbot@users.noreply.github.com"
+        git config gpg.format ssh
+        git config gpg.ssh.program ssh-keygen
+        git config user.signingkey "$KEY_FILE.pub"
+        git config commit.gpgsign true
 
         git add package.json package-lock.json
 
         if ! git diff --cached --quiet; then
-          git commit -m "$COMMIT_MESSAGE"
+          git commit -S -m "$COMMIT_MESSAGE"
           git push origin "HEAD:$BRANCH"
         else
           echo "No dependency updates available."
