@@ -27,7 +27,7 @@ jobs:
           ref: main
 
       - name: Update NPM dependencies
-        uses: pheiduck/npm-update-bot@v1
+        uses: pheiduck/npm-update-bot@main
         with:
           branch: main
           ssh-private-key: ${{ secrets.NPM_UPDATE_BOT_SSH_KEY }}
