@@ -1,4 +1,4 @@
-name: NPM Update Bot 🤖
+name: NPM Update Bot
 description: Automatically update NPM dependencies and push changes
 
 inputs:
