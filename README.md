@@ -1,7 +1,7 @@
 
 # NPM Update Bot
 
-Reusable GitHub Composite Action for automatically updating
+GitHub Composite Action for automatically updating
 NPM dependencies using npm-check-updates.
 
 ## Usage
